@@ -1,0 +1,12 @@
+streamlit
+faiss-cpu
+numpy
+PyPDF2
+langchain
+langchain-ollama
+langchain-huggingface
+langchain-community
+beautifulSoup
+speech_recognition 
+pyttsx3
+langchain_core

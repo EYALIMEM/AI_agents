@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  udem-ai-project:
+    build: .
+    container_name: udem-ai-agent
+    ports:
+      - "8000:8000"
+      - "8001:8001"  # Port additionnel si nécessaire
+    volumes:
+      - .:/app
+      - ./data:/app/data
+    environment:
+      - PYTHONUNBUFFERED=1
+      - ENVIRONMENT=development
+    # Par défaut, garde le conteneur actif
+    command: tail -f /dev/null
+    restart: unless-stopped
+
+  # Service alternatif pour exécuter un script spécifique
+  day1-agent:
+    build: .
+    container_name: day1-basic-agent
+    volumes:
+      - .:/app
+    command: python Day1/basic_ai_agent.py
+    profiles: ["day1"]  # Lancé seulement quand spécifié
+    
+  day2-voice:
+    build: .
+    container_name: day2-voice-assistant
+    volumes:
+      - .:/app
+    command: python Day2/ai_voice_assistant.py
+    profiles: ["day2"]
+    
+  day3-scraper:
+    build: .
+    container_name: day3-web-scraper
+    volumes:
+      - .:/app
+    command: python Day3/ai_web_scraper.py
+    profiles: ["day3"]
+    
+  day4-document:
+    build: .
+    container_name: day4-document-reader
+    volumes:
+      - .:/app
+    command: python Day4/ai_document_reader.py
+    profiles: ["day4"]

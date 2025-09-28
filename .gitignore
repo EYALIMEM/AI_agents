@@ -1,0 +1,16 @@
+# Ignorer l'environnement virtuel complet
+/agent/
+
+# Ignorer les fichiers compilés Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ignorer les logs
+*.log
+
+# Ignorer les fichiers temporaires
+*.tmp
+*.swp
+*.DS_Store
